@@ -1,0 +1,158 @@
+{
+  "incidents": [
+    {
+      "id": "INC-2026-0812-CHECKOUT",
+      "title": "Checkout elevated payment failures",
+      "severity": "CRITICAL",
+      "status": "RESOLVED",
+      "startedAt": "2026-08-12T14:05:00Z",
+      "resolvedAt": "2026-08-12T15:18:00Z",
+      "impactedServices": [
+        "checkout-api",
+        "payment-gateway",
+        "orders-worker"
+      ],
+      "events": [
+        {
+          "id": "evt-001",
+          "timestamp": "2026-08-12T13:52:00Z",
+          "severity": "LOW",
+          "type": "DEPLOYMENT",
+          "service": "checkout-api",
+          "title": "Canary release 2026.08.12.3 deployed",
+          "detail": "A checkout-api release changed payment retry headers and expanded the canary to 35 percent of traffic.",
+          "evidence": [
+            "deployments/checkout-api/2026.08.12.3",
+            "change-request/CR-9182"
+          ]
+        },
+        {
+          "id": "evt-002",
+          "timestamp": "2026-08-12T14:05:00Z",
+          "severity": "HIGH",
+          "type": "ALERT",
+          "service": "checkout-api",
+          "title": "Payment authorization error rate over threshold",
+          "detail": "The rolling 5 minute payment authorization error rate crossed 12 percent.",
+          "evidence": [
+            "prometheus/checkout_payment_authorization_errors",
+            "pagerduty/incidents/P6K1Q"
+          ]
+        },
+        {
+          "id": "evt-003",
+          "timestamp": "2026-08-12T14:12:00Z",
+          "severity": "CRITICAL",
+          "type": "CUSTOMER_REPORT",
+          "service": "checkout-api",
+          "title": "Support reports failed card payments",
+          "detail": "Support received clustered customer reports for failed card payments in US and EU regions.",
+          "evidence": [
+            "zendesk/views/checkout-payment-failures",
+            "status-page/draft/2026-08-12-checkout"
+          ]
+        },
+        {
+          "id": "evt-004",
+          "timestamp": "2026-08-12T14:19:00Z",
+          "severity": "HIGH",
+          "type": "METRIC",
+          "service": "payment-gateway",
+          "title": "Gateway 503 responses spike",
+          "detail": "Payment-gateway returned HTTP 503 for retry requests missing the idempotency header expected by the gateway.",
+          "evidence": [
+            "grafana/payment-gateway/http-5xx",
+            "logs/payment-gateway/request-sample-88731"
+          ]
+        },
+        {
+          "id": "evt-005",
+          "timestamp": "2026-08-12T14:31:00Z",
+          "severity": "HIGH",
+          "type": "MITIGATION",
+          "service": "checkout-api",
+          "title": "Release rollback started",
+          "detail": "The incident commander approved rollback of checkout-api 2026.08.12.3 to the previous stable release.",
+          "evidence": [
+            "deployments/checkout-api/rollback/2026.08.12.2"
+          ]
+        },
+        {
+          "id": "evt-006",
+          "timestamp": "2026-08-12T15:18:00Z",
+          "severity": "LOW",
+          "type": "RECOVERY",
+          "service": "checkout-api",
+          "title": "Payment failures return to baseline",
+          "detail": "Authorization error rate returned below 0.7 percent for three consecutive windows after rollback.",
+          "evidence": [
+            "prometheus/checkout_payment_authorization_errors?from=2026-08-12T15:00Z"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INC-2026-0730-SEARCH",
+      "title": "Search index freshness delay",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "startedAt": "2026-07-30T09:10:00Z",
+      "resolvedAt": "2026-07-30T10:02:00Z",
+      "impactedServices": [
+        "search-indexer",
+        "catalog-events"
+      ],
+      "events": [
+        {
+          "id": "evt-101",
+          "timestamp": "2026-07-30T09:10:00Z",
+          "severity": "MEDIUM",
+          "type": "ALERT",
+          "service": "search-indexer",
+          "title": "Index freshness lag above SLO",
+          "detail": "Search documents lagged source catalog events by more than 18 minutes.",
+          "evidence": [
+            "grafana/search-index-freshness"
+          ]
+        },
+        {
+          "id": "evt-102",
+          "timestamp": "2026-07-30T09:18:00Z",
+          "severity": "MEDIUM",
+          "type": "METRIC",
+          "service": "catalog-events",
+          "title": "Queue depth elevated",
+          "detail": "Catalog event queue depth increased after a batch import saturated the indexing worker pool.",
+          "evidence": [
+            "cloudwatch/catalog-events/queue-depth",
+            "batch-jobs/import-4428"
+          ]
+        },
+        {
+          "id": "evt-103",
+          "timestamp": "2026-07-30T09:34:00Z",
+          "severity": "LOW",
+          "type": "MITIGATION",
+          "service": "search-indexer",
+          "title": "Indexer workers scaled",
+          "detail": "The team doubled indexer worker concurrency and paused non-critical imports.",
+          "evidence": [
+            "runbook/search-indexer-scale-out"
+          ]
+        },
+        {
+          "id": "evt-104",
+          "timestamp": "2026-07-30T10:02:00Z",
+          "severity": "LOW",
+          "type": "RECOVERY",
+          "service": "search-indexer",
+          "title": "Freshness lag cleared",
+          "detail": "Search index lag returned below the 4 minute SLO target.",
+          "evidence": [
+            "grafana/search-index-freshness?to=2026-07-30T10:02Z"
+          ]
+        }
+      ]
+    }
+  ]
+}

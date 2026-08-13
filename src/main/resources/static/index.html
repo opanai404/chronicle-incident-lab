@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chronicle Incident Lab</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <p class="eyebrow">Chronicle Incident Lab</p>
+        <h1>Incident Timeline Workspace</h1>
+    </div>
+    <div class="health-pill" id="healthStatus" aria-live="polite">Checking health</div>
+</header>
+
+<main class="shell">
+    <aside class="incident-rail" aria-label="Incident list">
+        <div class="rail-heading">
+            <h2>Incidents</h2>
+            <span id="incidentCount">0</span>
+        </div>
+        <div id="incidentList" class="incident-list"></div>
+    </aside>
+
+    <section class="workspace" aria-live="polite">
+        <div class="incident-head">
+            <div>
+                <p class="eyebrow" id="incidentId">No incident selected</p>
+                <h2 id="incidentTitle">Loading incidents</h2>
+                <div class="service-row" id="serviceRow"></div>
+            </div>
+            <a id="postmortemLink" class="export-link" href="#" download>Export Markdown</a>
+        </div>
+
+        <div class="summary-grid">
+            <section class="panel summary-panel" aria-labelledby="summaryTitle">
+                <div class="panel-title">
+                    <h3 id="summaryTitle">Deterministic Summary</h3>
+                    <span class="confidence" id="confidenceToken">confidence</span>
+                </div>
+                <p id="executiveSummary"></p>
+                <div class="action-grid">
+                    <div>
+                        <h4>Probable Causes</h4>
+                        <ul id="causeList"></ul>
+                    </div>
+                    <div>
+                        <h4>Recommended Actions</h4>
+                        <ul id="actionList"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel state-panel" aria-labelledby="stateTitle">
+                <h3 id="stateTitle">Operational State</h3>
+                <dl class="state-list">
+                    <div>
+                        <dt>Severity</dt>
+                        <dd id="severityValue">-</dd>
+                    </div>
+                    <div>
+                        <dt>Status</dt>
+                        <dd id="statusValue">-</dd>
+                    </div>
+                    <div>
+                        <dt>Duration</dt>
+                        <dd id="durationValue">-</dd>
+                    </div>
+                    <div>
+                        <dt>Events</dt>
+                        <dd id="eventValue">-</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+
+        <div class="operations-grid">
+            <section class="panel timeline-panel" aria-labelledby="timelineTitle">
+                <h3 id="timelineTitle">Timeline</h3>
+                <div id="timeline" class="timeline"></div>
+            </section>
+
+            <section class="panel evidence-panel" aria-labelledby="evidenceTitle">
+                <h3 id="evidenceTitle">Evidence</h3>
+                <div id="evidencePane" class="evidence-list"></div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<script src="/js/app.js" type="module"></script>
+</body>
+</html>

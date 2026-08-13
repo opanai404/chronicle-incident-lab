@@ -1,0 +1,11 @@
+target/
+*.log
+*.class
+.DS_Store
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+dependency-reduced-pom.xml
